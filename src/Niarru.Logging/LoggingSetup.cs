@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Niarru.Logging.Configuration;
 using Niarru.Logging.Formatters;
+using Niarru.Logging.Grpc;
 
 namespace Niarru.Logging;
 
@@ -45,6 +46,8 @@ public static class LoggingSetup
         {
             options.FormatterName = formatterName;
         });
+
+        builder.Services.TryAddSingleton<GrpcLogger>();
 
         return builder;
     }
