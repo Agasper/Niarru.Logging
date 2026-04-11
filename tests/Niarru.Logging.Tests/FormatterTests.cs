@@ -9,10 +9,10 @@ namespace Niarru.Logging.Tests;
 
 public class FormatterTests
 {
-    private static IOptionsMonitor<CustomLoggingConfiguration> CreateOptionsMonitor(CustomLoggingConfiguration? config = null)
+    private static IOptionsMonitor<NiarruLoggingConfiguration> CreateOptionsMonitor(NiarruLoggingConfiguration? config = null)
     {
-        config ??= new CustomLoggingConfiguration();
-        var monitor = Substitute.For<IOptionsMonitor<CustomLoggingConfiguration>>();
+        config ??= new NiarruLoggingConfiguration();
+        var monitor = Substitute.For<IOptionsMonitor<NiarruLoggingConfiguration>>();
         monitor.CurrentValue.Returns(config);
         return monitor;
     }

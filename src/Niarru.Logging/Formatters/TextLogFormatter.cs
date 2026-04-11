@@ -19,10 +19,10 @@ public class TextLogFormatter : ConsoleFormatter
         MaxDepth = 3
     };
 
-    private readonly CustomLoggingConfiguration _config;
+    private readonly NiarruLoggingConfiguration _config;
     private readonly TimeProvider _timeProvider;
 
-    public TextLogFormatter(IOptionsMonitor<CustomLoggingConfiguration> config, TimeProvider timeProvider)
+    public TextLogFormatter(IOptionsMonitor<NiarruLoggingConfiguration> config, TimeProvider timeProvider)
         : base(FormatterName)
     {
         _config = config.CurrentValue;

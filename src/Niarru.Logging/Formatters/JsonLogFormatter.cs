@@ -27,10 +27,10 @@ public class JsonLogFormatter : ConsoleFormatter
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
     };
 
-    private readonly CustomLoggingConfiguration _config;
+    private readonly NiarruLoggingConfiguration _config;
     private readonly TimeProvider _timeProvider;
 
-    public JsonLogFormatter(IOptionsMonitor<CustomLoggingConfiguration> config, TimeProvider timeProvider)
+    public JsonLogFormatter(IOptionsMonitor<NiarruLoggingConfiguration> config, TimeProvider timeProvider)
         : base(FormatterName)
     {
         _config = config.CurrentValue;

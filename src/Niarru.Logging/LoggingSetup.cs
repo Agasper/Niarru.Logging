@@ -4,7 +4,6 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Niarru.Logging.Configuration;
 using Niarru.Logging.Formatters;
-using Niarru.Logging.Grpc;
 
 namespace Niarru.Logging;
 
@@ -21,9 +20,9 @@ public static class LoggingSetup
 
     public static ILoggingBuilder AddNiarruLogging(this ILoggingBuilder builder, IConfiguration configuration)
     {
-        var section = configuration.GetSection($"Logging:{CustomLoggingConfiguration.SectionName}");
+        var section = configuration.GetSection($"Logging:{NiarruLoggingConfiguration.SectionName}");
 
-        var customConfig = new CustomLoggingConfiguration();
+        var customConfig = new NiarruLoggingConfiguration();
         section.Bind(customConfig);
 
         builder.Services.TryAddSingleton(TimeProvider.System);
@@ -32,12 +31,12 @@ public static class LoggingSetup
             ? JsonLogFormatter.FormatterName
             : TextLogFormatter.FormatterName;
 
-        builder.AddConsoleFormatter<TextLogFormatter, CustomLoggingConfiguration>(options =>
+        builder.AddConsoleFormatter<TextLogFormatter, NiarruLoggingConfiguration>(options =>
         {
             section.Bind(options);
         });
 
-        builder.AddConsoleFormatter<JsonLogFormatter, CustomLoggingConfiguration>(options =>
+        builder.AddConsoleFormatter<JsonLogFormatter, NiarruLoggingConfiguration>(options =>
         {
             section.Bind(options);
         });
@@ -46,8 +45,6 @@ public static class LoggingSetup
         {
             options.FormatterName = formatterName;
         });
-
-        builder.Services.TryAddSingleton<GrpcLogger>();
 
         return builder;
     }

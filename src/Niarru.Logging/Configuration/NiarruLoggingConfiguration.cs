@@ -2,13 +2,11 @@ using Microsoft.Extensions.Logging.Console;
 
 namespace Niarru.Logging.Configuration;
 
-public class CustomLoggingConfiguration : ConsoleFormatterOptions
+public class NiarruLoggingConfiguration : ConsoleFormatterOptions
 {
-    public const string SectionName = "CustomLogging";
+    public const string SectionName = "NiarruLogging";
 
     public LogFormat Format { get; set; } = LogFormat.Text;
-
-    public bool LogGrpcMessageBody { get; set; } = true;
 
     public bool IncludeMeta { get; set; } = false;
 }

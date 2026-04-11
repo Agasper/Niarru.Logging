@@ -6,12 +6,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Niarru.Logging</RootNamespace>
     <PackageId>Niarru.Logging</PackageId>
-    <Version>0.0.1</Version>
+    <Version>0.0.3</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Google.Protobuf" Version="3.29.6" />
-    <PackageReference Include="Grpc.Core.Api" Version="2.70.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.1" />
     <PackageReference Include="Microsoft.Extensions.Logging.Configuration" Version="8.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.2" />

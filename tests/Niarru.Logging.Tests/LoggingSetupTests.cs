@@ -28,7 +28,7 @@ public class LoggingSetupTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["Logging:LogLevel:Default"] = "Debug",
-                ["Logging:CustomLogging:Format"] = "Json"
+                ["Logging:NiarruLogging:Format"] = "Json"
             })
             .Build();
 
@@ -44,8 +44,8 @@ public class LoggingSetupTests
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["Logging:CustomLogging:Format"] = "Text",
-                ["Logging:CustomLogging:IncludeMeta"] = "true"
+                ["Logging:NiarruLogging:Format"] = "Text",
+                ["Logging:NiarruLogging:IncludeMeta"] = "true"
             })
             .Build();
 
