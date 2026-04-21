@@ -9,4 +9,5 @@ public class NiarruLoggingConfiguration : ConsoleFormatterOptions
     public LogFormat Format { get; set; } = LogFormat.Text;
 
     public bool IncludeMeta { get; set; } = false;
+
 }
